@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ovich Studio · Sites cinématiques</title>
+<meta name="claude:search" content="Portfolio of a small web studio presenting seven cinematic showcase websites and five web apps and CRMs. Black page with a rounded hero box filled with animated violet mist behind a centred headline, huge scrolling text titles for each style of website, rounded video cards with Unlock buttons that open WhatsApp, and a separate web apps section. Similar to premium template stores and award-winning studio portfolios.">
+<meta name="description" content="Ovich Studio crée des sites vitrines cinématiques et des apps web : vidéo, 3D et défilement soigné, sur ordinateur et téléphone.">
+<meta property="og:title" content="Ovich Studio · Cinematic scroll websites">
+<meta property="og:description" content="Sites cinématiques et apps web. Vidéo, 3D et défilement.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23c4b5fd' stroke-width='3'/%3E%3Ccircle cx='46' cy='20' r='4' fill='%23ede9fe'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Unbounded:wght@200..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070a;--card:#0f0f14;--ink:#f2f0f7;--dim:#9a97a6;--line:rgba(242,240,247,.1);--vi:#a78bfa;--vi2:#c4b5fd;--vi3:#7c3aed;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--serif:"Instrument Serif",Georgia,serif;--fut:"Unbounded","Geist",system-ui,sans-serif;--pad:clamp(14px,2.6vw,40px);--r:clamp(18px,1.8vw,28px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+::selection{background:var(--vi);color:#000}
+:focus-visible{outline:2px solid var(--vi);outline-offset:3px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+.vg{background:linear-gradient(100deg,var(--vi2) 0%,var(--vi) 30%,#f0e9ff 50%,var(--vi) 70%,var(--vi2) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-250% 0}}
+
+/* ---------- logo ---------- */
+.logo{display:inline-flex;align-items:center;gap:11px;line-height:1;white-space:nowrap;flex:none;min-width:max-content}
+.logo svg{width:28px;height:28px;flex:none;overflow:visible}
+.logo .ring{fill:none;stroke:url(#lvi);stroke-width:1.6;stroke-dasharray:110;stroke-dashoffset:110}
+.logo .arc{fill:none;stroke:#fff;stroke-width:1;opacity:.3;stroke-dasharray:60;stroke-dashoffset:60}
+.logo .orb{transform-origin:20px 20px;animation:orbit 9s linear infinite}
+.logo .orb circle{fill:#ede9fe;filter:drop-shadow(0 0 5px var(--vi))}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.word{position:relative;display:flex;align-items:baseline;gap:7px;overflow:hidden;padding:2px 2px 4px 0}
+.word b{font:600 15px/1 var(--sans);letter-spacing:.38em;margin-right:-.38em}
+.word i{font:italic 400 18px/1 var(--serif);color:var(--vi2)}
+.word b span,.word i{display:inline-block;opacity:0;transform:translateY(60%);filter:blur(6px)}
+.word::after{content:"";position:absolute;inset:-20% auto -20% 0;width:45%;background:linear-gradient(100deg,transparent,rgba(214,200,255,.9),transparent);mix-blend-mode:overlay;transform:translateX(-140%) skewX(-18deg);pointer-events:none}
+.logo.play .ring{animation:draw 1.5s cubic-bezier(.65,0,.35,1) forwards}
+.logo.play .arc{animation:draw 1.3s .35s cubic-bezier(.65,0,.35,1) forwards}
+.logo.play .word b span,.logo.play .word i{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.25s + var(--i) * 55ms)}
+.logo.play .word::after{animation:glint 1.4s 1.05s cubic-bezier(.4,0,.2,1) forwards}
+.logo:hover .word::after{animation:glint 1.1s cubic-bezier(.4,0,.2,1)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes glint{from{transform:translateX(-140%) skewX(-18deg)}to{transform:translateX(320%) skewX(-18deg)}}
+.logo.done .ring,.logo.done .arc{stroke-dashoffset:0}
+.logo.done .word b span,.logo.done .word i{opacity:1;transform:none;filter:none}
+
+/* ---------- entrée ---------- */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .9s .1s,visibility .9s .1s}
+#intro .logo svg{width:62px;height:62px}
+#intro .word b{font-size:28px}#intro .word i{font-size:33px}
+#intro .logo{gap:20px;transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .8s}
+#intro.out{opacity:0;visibility:hidden}
+#intro.out .logo{transform:scale(.9);opacity:0}
+
+/* ---------- navigation ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;transition:background .4s,backdrop-filter .4s}
+header.solid{background:rgba(7,7,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.03)}
+.nav a,.nav button{padding:8px 16px;border-radius:99px;font-size:14px;color:#cfccd9;transition:background .3s,color .3s}
+.nav a:hover,.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.hr{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.lang{font:500 12px/1 var(--mono);color:var(--dim);padding:10px 8px}.lang span.on{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;transition:border-color .3s,background .3s}
+.pill:hover{border-color:var(--vi);background:rgba(167,139,250,.1)}
+.pill svg{width:15px;height:15px}
+@media (max-width:860px){header{grid-template-columns:auto auto;justify-content:space-between}.word b{letter-spacing:.28em;margin-right:-.28em}.nav{display:none}.hr .lang{padding:10px 4px}}
+
+/* ---------- accueil : bloc arrondi avec brume violette ---------- */
+.hero{position:relative;margin:calc(74px + env(safe-area-inset-top)) var(--pad) 0;min-height:calc(100svh - 96px - env(safe-area-inset-top));border:1px solid var(--line);border-radius:calc(var(--r) + 6px);overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center;padding:clamp(60px,10vh,120px) clamp(18px,5vw,80px)}
+.mist{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.mistcss{position:absolute;inset:-20%;z-index:-2;background:radial-gradient(40% 50% at 30% 55%,rgba(124,58,237,.55),transparent 70%),radial-gradient(35% 45% at 70% 40%,rgba(167,139,250,.35),transparent 70%),radial-gradient(50% 50% at 50% 100%,rgba(76,29,149,.6),transparent 70%);filter:blur(40px);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:none}50%{transform:translate(6%,-4%) rotate(8deg) scale(1.12)}100%{transform:translate(-5%,3%) rotate(-6deg) scale(1.05)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 70% at 50% 45%,transparent 40%,rgba(7,7,10,.7));pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.14);border-radius:99px;font-size:13px;color:#dcd8e8;background:rgba(7,7,10,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--vi2);box-shadow:0 0 10px var(--vi)}
+.hero h1{margin:28px auto 24px;max-width:17ch;font:500 clamp(30px,5.3vw,88px)/1.06 var(--fut);letter-spacing:-.035em;color:#fff;text-shadow:0 0 40px rgba(167,139,250,.35)}
+.hero h1 .l{display:block}
+.hero h1 .l2{font-weight:250;letter-spacing:-.02em}
+.hero h1 .l2 .w>span{color:transparent;background:linear-gradient(100deg,#fff 0%,#fff 38%,#bdb4dc 50%,#fff 62%,#fff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 5s linear infinite}
+.hero p{margin:0 auto;max-width:600px;color:rgba(255,255,255,.88);font-size:clamp(15px,1.25vw,18px)}
+.hero .chip{color:#fff}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 8px 0 24px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);font-size:15px;font-weight:500;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,border-color .3s}
+.btn b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#000;transition:transform .4s}
+.btn b svg{width:16px;height:16px}
+.btn:hover{background:rgba(167,139,250,.18);border-color:var(--vi)}.btn:hover b{transform:translateX(3px)}
+.lnk{color:#cfccd9;font-size:15px;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}.lnk:hover{color:#fff;border-color:var(--vi)}
+/* mots qui apparaissent */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .03em .14em;margin:-.06em -.03em -.14em}
+.w>span{display:inline-block;transform:translateY(110%) rotate(5deg);filter:blur(10px);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),filter 1.3s,opacity 1.1s;transition-delay:calc(var(--k) * 60ms)}
+.go .w>span{transform:none;filter:none;opacity:1}
+.hero .fade{opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.hero.go .fade{opacity:1;transform:none}
+.scrolly{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.scrolly i{width:1px;height:30px;background:linear-gradient(var(--vi2),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- textes qui défilent ---------- */
+.mq{overflow:hidden;white-space:nowrap;padding:clamp(18px,3vw,36px) 0;user-select:none;-webkit-user-select:none;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .tr{display:inline-flex;align-items:center;will-change:transform}
+.mq span{display:inline-flex;align-items:center;gap:clamp(18px,2.4vw,40px);padding-right:clamp(18px,2.4vw,40px);font:300 clamp(54px,9vw,150px)/1 var(--sans);letter-spacing:-.05em}
+.mq span em{font:italic 400 1.02em/1 var(--serif);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(196,181,253,.75)}
+.mq span i{display:inline-block;width:.28em;height:.28em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--vi) 55%,var(--vi3));box-shadow:0 0 30px rgba(167,139,250,.6)}
+.mq.sm span{font-size:clamp(30px,4.2vw,64px)}
+.mq.dim span{color:rgba(242,240,247,.9)}
+
+/* ---------- sections ---------- */
+section.blk{padding:clamp(70px,10vw,140px) var(--pad) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(10px,2vw,20px)}
+.sh .k{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--vi2)}
+.sh h2{margin:14px 0 0;font:400 clamp(28px,4vw,64px)/1.08 var(--fut);letter-spacing:-.035em}
+.sh h2 .serif,.band h2 .serif{font-family:var(--fut);font-style:normal;font-weight:250}
+.sh p{margin:0;max-width:380px;color:var(--dim)}
+.sh .ct{font:500 12px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:6px;border:1px solid var(--line);border-radius:99px;width:max-content;max-width:100%;background:rgba(255,255,255,.02)}
+@media (max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips a{white-space:nowrap;flex:none}}
+.chips a{padding:9px 16px;border-radius:99px;font-size:14px;color:#cfccd9;transition:background .3s,color .3s}
+.chips a:hover{background:rgba(255,255,255,.08);color:#fff}
+.group{margin-top:clamp(40px,6vw,80px)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 4px 6px;border-top:1px solid var(--line);padding-top:16px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.grid.one .card{grid-column:1/-1;aspect-ratio:21/9}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.grid.one .card{aspect-ratio:4/3}}
+
+/* ---------- cartes ---------- */
+.card{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:var(--card);border:1px solid var(--line);isolation:isolate;cursor:pointer;transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s;-webkit-tap-highlight-color:transparent}
+.card:hover{border-color:rgba(167,139,250,.45);box-shadow:0 30px 80px -30px rgba(124,58,237,.5)}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.card video{opacity:0}.card.playing video{opacity:1}
+.card:hover img,.card:hover video{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(rgba(7,7,10,0),rgba(7,7,10,.78));z-index:1;pointer-events:none}
+.card .sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(196,181,253,.14),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover .sheen{opacity:1}
+.card .nm{position:absolute;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,26px);z-index:3;margin:0;max-width:60%}
+.card .nm small{display:block;margin-bottom:9px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d5cff0}
+.card .nm span{font:400 clamp(26px,2.6vw,42px)/1 var(--sans);letter-spacing:-.035em}
+.card .ctl{position:absolute;right:clamp(14px,1.8vw,24px);bottom:clamp(14px,1.8vw,24px);z-index:3;display:flex;align-items:center;gap:8px}
+.badge{position:absolute;left:clamp(14px,1.8vw,22px);top:clamp(14px,1.8vw,22px);z-index:3;padding:6px 11px;border-radius:99px;background:rgba(7,7,10,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#e9e4ff}
+.badge.live::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;vertical-align:1px}
+.round{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#000;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+.round svg{width:17px;height:17px}
+.card:hover .round{transform:scale(1.08)}.round:hover{background:var(--vi2)}
+.unlock{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px;border-radius:99px;background:rgba(124,58,237,.28);border:1px solid rgba(196,181,253,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:500;transition:background .3s,border-color .3s}
+.unlock svg{width:13px;height:13px}
+.unlock .open{display:none}.unlock:hover .open{display:block}.unlock:hover .shut{display:none}
+.unlock:hover{background:var(--vi3);border-color:var(--vi)}
+@media (max-width:760px){.card{aspect-ratio:4/3}.card .nm{max-width:52%}.unlock span{display:none}.unlock{width:42px;padding:0;justify-content:center}}
+
+/* ---------- séparation : bande apps ---------- */
+.band{position:relative;margin:clamp(90px,12vw,170px) var(--pad) 0;border-radius:calc(var(--r) + 6px);border:1px solid var(--line);overflow:hidden;isolation:isolate;padding:clamp(50px,7vw,100px) clamp(18px,4vw,60px) clamp(30px,4vw,50px);text-align:center}
+.band .mistcss{background:radial-gradient(40% 60% at 25% 60%,rgba(59,130,246,.35),transparent 70%),radial-gradient(40% 50% at 75% 40%,rgba(167,139,250,.45),transparent 70%);}
+.band .k{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--vi2)}
+.band h2{margin:16px 0 12px;font:400 clamp(30px,4.6vw,74px)/1.08 var(--fut);letter-spacing:-.035em}
+.band p{margin:0 auto;max-width:520px;color:#c9c5d6}
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(30px,4vw,50px)}
+.apps .card{grid-column:span 2;aspect-ratio:4/5}
+.apps .card:nth-child(-n+2){grid-column:span 3;aspect-ratio:16/10}
+@media (max-width:900px){.apps{grid-template-columns:minmax(0,1fr)}.apps .card,.apps .card:nth-child(-n+2){grid-column:1;aspect-ratio:4/3}}
+
+/* ---------- pied ---------- */
+footer{padding:clamp(90px,12vw,170px) 0 calc(30px + env(safe-area-inset-bottom))}
+.cta{text-align:center;padding:0 var(--pad)}
+.cta .btn{margin-top:30px}
+.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:60px var(--pad) 0;padding-top:18px;border-top:1px solid var(--line);font:400 11px/1.5 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.fl a:hover{color:#fff}
+
+/* ---------- profil ---------- */
+#prof{position:fixed;inset:0;z-index:60;visibility:hidden}
+#prof .bk{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
+#prof .pn{position:absolute;top:10px;right:10px;bottom:10px;width:min(520px,calc(100% - 20px));border-radius:var(--r);background:#0d0c12;border:1px solid var(--line);padding:calc(26px + env(safe-area-inset-top)) clamp(22px,3vw,40px) 30px;transform:translateX(110%);transition:transform .7s cubic-bezier(.7,0,.2,1);overflow:auto;display:flex;flex-direction:column;gap:26px}
+#prof.on{visibility:visible}#prof.on .bk{opacity:1}#prof.on .pn{transform:none}
+#prof .x{align-self:flex-end;font-size:13px;color:var(--dim)}
+#prof h2{margin:0;font:300 34px/1.08 var(--sans);letter-spacing:-.03em}
+#prof p{margin:0;color:#bdb8c9;font-size:15px}
+#prof ul{margin:0;padding:0;list-style:none}
+#prof li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+#prof li span:last-child{color:var(--dim);text-align:right}
+#prof .ls{display:flex;flex-wrap:wrap;gap:8px}
+
+#vm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:var(--pad);background:rgba(0,0,0,.92);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#vm.on{opacity:1;visibility:visible}
+#vm video{width:min(1280px,100%);max-height:82vh;border-radius:14px;background:#000}
+#vm button{position:absolute;top:calc(22px + env(safe-area-inset-top));right:var(--pad);font-size:13px;color:#ccc}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.hero .fade,.w>span{opacity:1;transform:none;filter:none;transition:none}.logo .orb,.vg,.mistcss{animation:none}}
+
+/* ---------- tous les textes en blanc, sauf le logo ---------- */
+:root{--dim:#fff}
+body,p,h1,h2,h3,.nav a,.nav button,.lang,.pill,.chip,.chips a,.sh .k,.sh p,.sh .ct,.gh,.band .k,.band p,.hero p,.card .nm small,.card .nm span,.badge,.unlock,.lnk,.btn,.fl,.fl a,.scrolly,#prof p,#prof li,#prof li span:last-child,#prof .x,#vm button,.mq span{color:#fff}
+.cta p{color:#fff!important}
+.lang span{padding-bottom:3px;border-bottom:1px solid transparent}.lang span.on{border-color:#fff}
+main .serif,#prof h2 .serif,footer .serif{font-family:var(--fut);font-style:normal;font-weight:250;letter-spacing:-.02em}
+.vg{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff;animation:none}
+.hero h1 .l2 .w>span{background:none;color:#fff;animation:none}
+.sh h2,.band h2,#prof h2{color:#fff}
+#prof h2{font-family:var(--fut);font-weight:400;font-size:28px;letter-spacing:-.03em}
+.mq span{font:400 clamp(40px,6.6vw,112px)/1 var(--fut);letter-spacing:-.04em;color:#fff}
+.mq.sm span{font-size:clamp(26px,3.4vw,52px)}
+.mq span em{font:250 1em/1 var(--fut);font-style:normal;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:0}
+.card .nm span{font-family:var(--fut);font-weight:400;font-size:clamp(20px,2vw,32px);letter-spacing:-.03em}
+
+/* ---------- une seule police pour tous les textes (le logo garde la sienne) ---------- */
+:root{--sans:var(--fut);--mono:var(--fut);--serif:var(--fut)}
+body{font-family:var(--fut);font-weight:300;font-size:14px;letter-spacing:-.005em}
+button,input{font-family:inherit}
+.word b{font-family:"Geist",system-ui,sans-serif}
+.word i{font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+.sh .k,.band .k,.gh,.badge,.card .nm small,.fl,.scrolly,.lang,.sh .ct{font-weight:400;letter-spacing:.08em}
+.hero p,.sh p,.band p,.cta p,#prof p{font-weight:300;line-height:1.7}
+.nav a,.nav button,.chips a,.pill,.btn,.unlock,.lnk,.chip{font-weight:400;font-size:13px}
+.lang{white-space:nowrap}
+.apps .card:nth-child(n+3) .nm{max-width:52%}
+.apps .card:nth-child(n+3) .nm span{font-size:clamp(17px,1.45vw,24px)}
+@media (max-width:900px){.apps .card:nth-child(n+3) .nm span{font-size:clamp(20px,5vw,28px)}}
+.pill svg,.btn b,.round,.unlock svg{flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lvi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs></svg>
+<div id="intro"><span class="logo" id="ilogo"></span></div>
+
+<header id="hd">
+  <a href="#top" class="logo" id="hlogo" aria-label="Ovich Studio"></a>
+  <nav class="nav" aria-label="Menu"><a href="#sites" data-t="n1">Sites cinématiques</a><a href="#apps" data-t="n2">Apps web</a><button type="button" id="openProf" data-t="n3">Profil</button></nav>
+  <div class="hr"><button type="button" class="lang" id="lang" aria-label="FR / EN"><span data-l="fr">FR</span> / <span data-l="en">EN</span></button><a class="pill wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2C6.6 2.2 2.2 6.5 2.2 11.8c0 1.9.5 3.6 1.5 5.2L2.2 21.8l4.9-1.5c1.5.8 3.2 1.3 4.9 1.3 5.4 0 9.8-4.3 9.8-9.7S17.4 2.2 12 2.2Zm0 17.6c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a7.8 7.8 0 0 1-1.3-4.4c0-4.3 3.6-7.8 8.1-7.8s8.1 3.5 8.1 7.8-3.6 8-8 8Zm4.4-5.8c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.4 3.9 3.4 2 .8 2.4.6 2.8.6.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.2Z"/></svg>WhatsApp</a></div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="mistcss"></div>
+    <canvas class="mist" id="mist" aria-hidden="true"></canvas>
+    <div>
+      <span class="chip fade"><i></i><span data-t="chip">7 sites cinématiques · 5 apps web</span></span>
+      <h1 id="h1"><span class="l" data-t="h1a">Des sites qu'on regarde</span><span class="l l2" data-t="h1b">comme un film.</span></h1>
+      <p class="fade" style="--dl:.9s" data-t="lead">Ovich Studio crée des sites vitrines cinématiques et des apps web : vidéo, 3D et défilement soigné, sur ordinateur comme sur téléphone.</p>
+      <div class="ctas fade" style="--dl:1.1s"><a class="btn" href="#sites"><span data-t="cta1">Voir les sites</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a><a class="lnk" href="#apps" data-t="cta2">ou découvrir les apps web →</a></div>
+    </div>
+    <div class="scrolly fade" style="--dl:1.4s"><i></i><span data-t="scroll">Défiler</span></div>
+  </section>
+
+  <div class="mq" data-speed="1"><div class="tr"></div></div>
+
+  <section class="blk" id="sites">
+    <div class="sh rv"><div><span class="k" data-t="s0k">Sites cinématiques</span><h2 data-t="s0">Chaque style, <span class="serif vg">son film.</span></h2></div><p data-t="s0p">Des démos complètes. Celles marquées « En ligne » s'ouvrent tout de suite ; les autres se regardent en vidéo.</p></div>
+    <div class="chips rv" id="chips"></div>
+    <div id="groups"></div>
+  </section>
+
+  <section class="band" id="apps">
+    <div class="mistcss"></div>
+    <canvas class="mist" id="mist2" aria-hidden="true"></canvas>
+    <span class="k" data-t="a0k">Apps web & CRM</span>
+    <h2 data-t="a0">Des outils <span class="serif vg">qui travaillent.</span></h2>
+    <p data-t="a0p">Prise de rendez-vous, commande à table, suivi, finances : des apps simples, créées pour ma boutique Etsy, qui marchent sur téléphone et ordinateur.</p>
+  </section>
+  <div class="mq sm" data-speed="-1.2" data-set="apps"><div class="tr"></div></div>
+  <section class="blk" style="padding-top:10px"><div class="apps" id="appgrid"></div></section>
+</main>
+
+<footer>
+  <div class="mq" data-speed="1.4" data-set="cta"><div class="tr"></div></div>
+  <div class="cta rv"><p style="margin:0 auto;max-width:520px;color:#c9c5d6" data-t="ctap">Un projet de site ou d'app ? Écrivez-moi en deux lignes, je vous réponds avec une idée de mise en scène et un prix.</p><a class="btn wa" href="#" target="_blank" rel="noopener"><span data-t="ctab">Écrire sur WhatsApp</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a></div>
+  <div class="fl"><span>© 2026 Ovich Studio</span><span data-t="demo">Démos fictives : marques, produits et prix inventés.</span><span id="flinks"></span></div>
+</footer>
+
+<div id="prof" aria-hidden="true">
+  <div class="bk" data-close></div>
+  <aside class="pn" role="dialog" aria-modal="true" aria-label="Profil">
+    <button type="button" class="x" data-close data-t="close">Fermer ✕</button>
+    <span class="logo done" id="plogo"></span>
+    <h2 data-t="p1">Des sites qui se <span class="serif vg">regardent</span>, pas seulement qui se lisent.</h2>
+    <p data-t="p2">Ovich Studio conçoit des sites vitrines cinématiques : un film ou une scène 3D qui avance au défilement, une version téléphone soignée et un contact direct par WhatsApp. Je crée aussi des apps web simples, prêtes à l'emploi.</p>
+    <ul>
+      <li><span data-t="s1">Site cinématique sur mesure</span><span data-t="s1p">Sur devis</span></li>
+      <li><span data-t="s2">Thème prêt à personnaliser</span><span data-t="s2p">À partir des démos</span></li>
+      <li><span data-t="s3">App web ou CRM</span><span data-t="s3p">Sur demande</span></li>
+      <li><span data-t="s4">Langues</span><span>FR / EN</span></li>
+    </ul>
+    <div class="ls" id="plinks"><a class="btn wa" href="#" target="_blank" rel="noopener"><span data-t="ctab">Écrire sur WhatsApp</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a></div>
+  </aside>
+</div>
+<div id="vm" role="dialog" aria-modal="true" aria-label="Vidéo"><button type="button" id="vmx" data-t="close">Fermer ✕</button><video id="vmv" controls playsinline></video></div>
+
+<script>
+/* =========================================================
+   RÉGLAGES : change ce qui est entre guillemets.
+   Laisse "" pour cacher un lien.
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "212669580515",   // numéro au format international, sans + ni espaces
+  email: "",                  // ex. ton e-mail pro (vide = caché)
+  etsy: "",                   // ex. lien de ta boutique Etsy (vide = caché)
+  instagram: "",
+  linkedin: ""
+};
+
+/* PROJETS. Image et vidéo dans assets/media/ (id.jpg, id.mp4). url = démo en ligne ; "" = vidéo. */
+const PROJECTS = {
+  orion:   { name: "Orion",               url: "https://dotink1.github.io/orion/" },
+  vintera: { name: "Vintera",             url: "https://dotink1.github.io/vintera/" },
+  aurel:   { name: "Aurel",               url: "https://dotink1.github.io/aurel/index-test.html" },
+  novara:  { name: "Novara Drive",        url: "https://dotink1.github.io/novara/" },
+  sable:   { name: "Sable Drive",         url: "" },
+  brasa:   { name: "Brasa Athletic Club", url: "" },
+  maravel: { name: "Maravel",             url: "" },
+  elevia:  { name: "Elevia",              url: "" },
+  pizza:   { name: "Pizza Napoli",        url: "" },
+  care:    { name: "Family Care Planner", url: "" },
+  payoff:  { name: "PayoffPath",          url: "" },
+  chalet:  { name: "Guide du chalet",     url: "" }
+};
+/* Les sites, rangés par style. Chaque style a son titre qui défile. */
+const GROUPS = [
+  { id: "moto",  items: ["orion"] },
+  { id: "luxe",  items: ["vintera", "aurel"] },
+  { id: "auto",  items: ["novara", "sable"] },
+  { id: "sport", items: ["brasa"] },
+  { id: "hotel", items: ["maravel"] }
+];
+const APPS = ["elevia", "pizza", "care", "payoff", "chalet"];
+
+const TXT = {
+  fr: {
+    g_moto: "Moto & detailing", g_luxe: "Mode & luxe", g_auto: "Automobile", g_sport: "Sport & fitness", g_hotel: "Hôtellerie de luxe",
+    orion: "Covering et detailing moto", vintera: "Boutique streetwear", aurel: "Maison horlogère", novara: "Location de voitures premium",
+    sable: "Location de voitures", brasa: "Salle de sport", maravel: "Villas et resort de luxe",
+    elevia: "CRM pour coachs", pizza: "Commande à table", care: "Carnet pour aidants", payoff: "Plan de remboursement", chalet: "Livret d'accueil",
+    mqApps: ["CRM", "Rendez-vous", "Commande à table", "Suivi", "Finances", "Livret d'accueil"],
+    mqCta: ["Un projet en tête", "Écrivez-moi"],
+    live: "En ligne", video: "Vidéo", proj: n => n > 1 ? `${n} projets` : `${n} projet`,
+    open: "Ouvrir la démo", play: "Voir la vidéo",
+    wa: n => `Bonjour Ovich Studio, le projet « ${n} » m'intéresse. Pouvez-vous m'en dire plus ?`,
+    wa0: "Bonjour Ovich Studio, j'ai un projet de site et j'aimerais en parler."
+  },
+  en: {
+    n1: "Cinematic sites", n2: "Web apps", n3: "Profile", chip: "7 cinematic sites · 5 web apps",
+    h1a: "Websites you watch", h1b: "like a film.",
+    lead: "Ovich Studio builds cinematic showcase websites and web apps: video, 3D and crafted scrolling, on computer and phone.",
+    cta1: "See the sites", cta2: "or explore the web apps →", scroll: "Scroll",
+    s0k: "Cinematic sites", s0: "Every style, <span class=\"serif vg\">its own film.</span>",
+    s0p: "Complete demos. Those marked “Live” open right away; the others play as a video.",
+    a0k: "Web apps & CRM", a0: "Tools <span class=\"serif vg\">that work.</span>",
+    a0p: "Booking, table ordering, tracking, finance: simple apps made for my Etsy shop, running on phone and computer.",
+    ctap: "A website or app project? Tell me about it in two lines and I'll reply with a staging idea and a price.",
+    ctab: "Message on WhatsApp", demo: "Fictional demos: brands, products and prices made up.", close: "Close ✕",
+    p1: "Websites you <span class=\"serif vg\">watch</span>, not just read.",
+    p2: "Ovich Studio designs cinematic showcase websites: a film or 3D scene that moves as you scroll, a polished phone version and direct contact on WhatsApp. I also build simple, ready-to-use web apps.",
+    s1: "Custom cinematic website", s1p: "On quote", s2: "Ready-to-customise theme", s2p: "Based on the demos", s3: "Web app or CRM", s3p: "On request", s4: "Languages",
+    g_moto: "Motorbike & detailing", g_luxe: "Fashion & luxury", g_auto: "Automotive", g_sport: "Sport & fitness", g_hotel: "Luxury hospitality",
+    orion: "Motorcycle wrap & detailing", vintera: "Streetwear shop", aurel: "Watchmaking house", novara: "Premium car rental",
+    sable: "Car rental", brasa: "Gym", maravel: "Luxury villas & resort",
+    elevia: "CRM for coaches", pizza: "Table ordering", care: "Caregiver planner", payoff: "Debt payoff plan", chalet: "Welcome book",
+    mqApps: ["CRM", "Booking", "Table ordering", "Tracking", "Finance", "Welcome book"],
+    mqCta: ["Got a project", "Message me"],
+    live: "Live", video: "Video", proj: n => n > 1 ? `${n} projects` : `${n} project`,
+    open: "Open the demo", play: "Watch the video",
+    wa: n => `Hello Ovich Studio, I'm interested in the "${n}" project. Could you tell me more?`,
+    wa0: "Hello Ovich Studio, I have a website project and would like to talk about it."
+  }
+};
+const NAME_EN = { chalet: "Chalet guide" };
+</script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- logo ---- */
+  const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ring" cx="20" cy="20" r="17" transform="rotate(-90 20 20)"/><path class="arc" d="M9 26a12 12 0 0 1 18-15"/><g class="orb"><circle cx="20" cy="3" r="2"/></g></svg><span class="word"><b>${'OVICH'.split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</b><i style="--i:6">Studio</i></span>`;
+  ['#ilogo', '#hlogo', '#plogo'].forEach(s => $(s).innerHTML = LOGO);
+  const il = $('#ilogo'), hl = $('#hlogo'), hero = $('#hero');
+  requestAnimationFrame(() => il.classList.add('play'));
+  const go = () => { $('#intro').classList.add('out'); hl.classList.add('play'); requestAnimationFrame(() => hero.classList.add('go')); document.dispatchEvent(new Event('intro-done')); };
+  if (reduce) { il.classList.add('done'); hl.classList.add('done'); $('#intro').classList.add('out'); hero.classList.add('go'); }
+  else setTimeout(go, 2300);
+
+  /* ---- icônes et cartes ---- */
+  const I = {
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>',
+    lock: '<svg class="shut" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><svg class="open" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>'
+  };
+  const card = id => { const p = PROJECTS[id]; return `<article class="card rv" data-id="${id}" data-go="${p.url}">
+    <img src="assets/media/${id}.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="assets/media/${id}.mp4"></video><i class="sheen"></i>
+    <span class="badge${p.url ? ' live' : ''}" data-x="${p.url ? 'live' : 'video'}"></span>
+    <h3 class="nm"><small data-x="${id}"></small><span data-nm="${id}">${p.name}</span></h3>
+    <div class="ctl"><a class="unlock" data-wa="${id}" href="#" target="_blank" rel="noopener">${I.lock}<span>Unlock</span></a>${p.url ? `<a class="round" href="${p.url}" target="_blank" rel="noopener" data-a="open">${I.arrow}</a>` : `<button class="round" type="button" data-v="${id}" data-a="play">${I.play}</button>`}</div></article>`; };
+  $('#groups').innerHTML = GROUPS.map((g, i) => `<div class="group" id="g-${g.id}">
+    <div class="gh rv"><span data-x="g_${g.id}"></span><span data-n="${g.items.length}"></span></div>
+    <div class="mq" data-speed="${i % 2 ? -1 : 1}" data-set="g_${g.id}"><div class="tr"></div></div>
+    <div class="grid${g.items.length === 1 ? ' one' : ''}">${g.items.map(card).join('')}</div></div>`).join('');
+  $('#chips').innerHTML = GROUPS.map(g => `<a href="#g-${g.id}" data-x="g_${g.id}"></a>`).join('');
+  $('#appgrid').innerHTML = APPS.map(card).join('');
+
+  /* ---- textes qui défilent : remplis selon la langue ---- */
+  function fillMarquees(T) {
+    $$('.mq').forEach(m => {
+      const set = m.dataset.set, words = !set ? GROUPS.map(g => T['g_' + g.id]) : set === 'apps' ? T.mqApps : set === 'cta' ? T.mqCta : [T[set], T[set]];
+      const one = words.map((w, i) => i % 2 ? `<em>${w}</em><i></i>` : `${w}<i></i>`).join('');
+      let html = `<span>${one}</span>`; m.querySelector('.tr').innerHTML = html.repeat(6);
+    });
+  }
+
+  /* ---- langues et liens ---- */
+  const FR0 = {}; $$('[data-t]').forEach(e => FR0[e.dataset.t] = e.innerHTML);
+  const wa = t => CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}` : '#';
+  const nameOf = (id, l) => (l === 'en' && NAME_EN[id]) || PROJECTS[id].name;
+  function words(el) {
+    let k = 0;
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return; } const o = document.createElement('span'); o.className = 'w'; o.innerHTML = `<span style="--k:${k++}"></span>`; o.firstChild.textContent = w; f.append(o); }); c.replaceWith(f); }
+      else walk(c);
+    });
+    walk(el);
+  }
+  function setLang(l) {
+    const T = TXT[l], D = l === 'en' ? TXT.en : FR0;
+    document.documentElement.lang = l;
+    document.title = l === 'en' ? 'Ovich Studio · Cinematic websites' : 'Ovich Studio · Sites cinématiques';
+    $$('[data-t]').forEach(e => { const v = D[e.dataset.t]; if (v != null) e.innerHTML = v; });
+    $$('[data-x]').forEach(e => { const v = T[e.dataset.x]; if (v != null) e.textContent = v; });
+    $$('[data-n]').forEach(e => e.textContent = T.proj(+e.dataset.n));
+    $$('[data-nm]').forEach(e => e.textContent = nameOf(e.dataset.nm, l));
+    $$('[data-wa]').forEach(a => a.href = wa(T.wa(nameOf(a.dataset.wa, l))));
+    $$('[data-a]').forEach(b => b.setAttribute('aria-label', T[b.dataset.a]));
+    $$('a.wa').forEach(a => a.href = wa(T.wa0));
+    $$('#lang span').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    $$('#h1 .l').forEach(words);
+    fillMarquees(T);
+    try { localStorage.setItem('ovich-lang', l); } catch (e) {}
+  }
+  const extra = [['email', v => 'mailto:' + v, 'E-mail'], ['etsy', v => v, 'Etsy'], ['instagram', v => v, 'Instagram'], ['linkedin', v => v, 'LinkedIn']].filter(([k]) => CONFIG[k]);
+  $('#flinks').innerHTML = extra.map(([k, f, n]) => `<a href="${f(CONFIG[k])}" target="_blank" rel="noopener">${n}</a>`).join(' · ');
+  $('#plinks').insertAdjacentHTML('beforeend', extra.map(([k, f, n]) => `<a class="pill" href="${f(CONFIG[k])}" target="_blank" rel="noopener">${n}</a>`).join(''));
+  if (!CONFIG.whatsapp) $$('.wa,.unlock').forEach(e => e.style.display = 'none');
+  let lang = 'fr'; try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ovich-lang') || 'fr'; } catch (e) {}
+  setLang(lang === 'en' ? 'en' : 'fr');
+  $('#lang').addEventListener('click', () => setLang(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+  window.__setLang = setLang;
+
+  /* ---- défilement doux ---- */
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({ duration: 1.2, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  window.__lenis = lenis;
+  const goTo = sel => { const t = $(sel); if (!t) return; const y = t.getBoundingClientRect().top + scrollY - 80; lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' }); };
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length < 2) return; e.preventDefault(); h === '#top' ? (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: 'smooth' })) : goTo(h); }));
+  document.addEventListener('click', e => { const a = e.target.closest('#chips a'); if (a) { e.preventDefault(); goTo(a.getAttribute('href')); } });
+
+  /* ---- textes qui défilent : vitesse liée au défilement de la page ---- */
+  const mqs = $$('.mq').map(m => ({ m, tr: m.querySelector('.tr'), sp: +m.dataset.speed || 1, x: 0 }));
+  let lastY = scrollY, boost = 0, dir = 1;
+  (function loop() {
+    const dy = scrollY - lastY; lastY = scrollY;
+    if (dy) dir = dy > 0 ? 1 : -1;
+    boost += (Math.min(Math.abs(dy), 80) * .9 - boost) * .1;
+    for (const q of mqs) {
+      const w = q.tr.firstElementChild ? q.tr.firstElementChild.offsetWidth : 0; if (!w) continue;
+      q.x -= (reduce ? 0 : (.55 + boost * .18)) * q.sp * dir;
+      if (q.x <= -w) q.x += w; if (q.x > 0) q.x -= w;
+      q.tr.style.transform = `translate3d(${q.x}px,0,0)`;
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  /* ---- en-tête ---- */
+  const hd = $('#hd');
+  addEventListener('scroll', () => hd.classList.toggle('solid', scrollY > 40), { passive: true });
+
+  /* ---- cartes : vidéo à l'écran, inclinaison 3D et reflet au survol ---- */
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const c = e.target, v = c.querySelector('video');
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); }
+    else v.pause();
+  }), { rootMargin: '10% 0px' });
+  $$('.card').forEach(c => vio.observe(c));
+  if (matchMedia('(hover:hover)').matches) $$('.card').forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty('--ry', ((x - .5) * 6) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6) + 'deg'); c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+  });
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .06 });
+  const startRv = () => $$('.rv').forEach(e => rio.observe(e));
+  reduce ? startRv() : document.addEventListener('intro-done', startRv, { once: true });
+
+  /* ---- clic sur une carte : démo en ligne, sinon vidéo ---- */
+  const vm = $('#vm'), vmv = $('#vmv');
+  const openVideo = id => { vmv.src = `assets/media/${id}.mp4`; vm.classList.add('on'); vmv.play().catch(() => {}); lenis && lenis.stop(); };
+  document.addEventListener('click', e => {
+    const v = e.target.closest('[data-v]'); if (v) { openVideo(v.dataset.v); return; }
+    if (e.target.closest('a,button')) return;
+    const c = e.target.closest('.card'); if (!c) return;
+    if (c.dataset.go) c.querySelector('a.round').click(); else openVideo(c.dataset.id);
+  });
+  const closeV = () => { vm.classList.remove('on'); vmv.pause(); lenis && lenis.start(); };
+  $('#vmx').addEventListener('click', closeV); vm.addEventListener('click', e => { if (e.target === vm) closeV(); });
+
+  /* ---- profil ---- */
+  const prof = $('#prof');
+  const openP = () => { prof.classList.add('on'); prof.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); };
+  const closeP = () => { prof.classList.remove('on'); prof.setAttribute('aria-hidden', 'true'); lenis && lenis.start(); };
+  $('#openProf').addEventListener('click', openP);
+  $$('[data-close]').forEach(b => b.addEventListener('click', closeP));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeV(); closeP(); } });
+})();
+</script>
+
+<script>
+/* =========================================================
+   BRUME VIOLETTE : un shader WebGL léger derrière le titre
+   (bruit fractal qui ondule, réagit un peu à la souris).
+   Sans WebGL, un dégradé animé en CSS prend le relais.
+   ========================================================= */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mist(cv, cA, cB, cC) {
+    const gl = cv.getContext('webgl', { premultipliedAlpha: false, antialias: false }); if (!gl) { cv.remove(); return; }
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 A,B,C;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+      void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
+        p+=(m-.5)*.12;float a=t*.05;p=mat2(cos(a),-sin(a),sin(a),cos(a))*p;
+        float q=fb(p*1.4+vec2(t*.13,-t*.10));
+        float w=fb(p*2.2+q*1.8+vec2(-t*.16,t*.19));
+        float k=smoothstep(.25,.95,w);
+        vec3 c=mix(vec3(.027,.027,.04),A,k);
+        c=mix(c,B,smoothstep(.55,1.,fb(p*3.+w*2.+t*.12))*.75);
+        c+=C*pow(max(0.,1.-length(p*vec2(.9,1.4)-vec2(0.,-.05))),2.6)*(.45+.15*sin(t*.7));
+        c*=1.-smoothstep(.35,1.05,length((uv-.5)*vec2(1.,1.2)))*.75;
+        gl_FragColor=vec4(c,1.);}`;
+    const sh = (ty, s) => { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+    gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pr, n);
+    gl.uniform3fv(U('A'), cA); gl.uniform3fv(U('B'), cB); gl.uniform3fv(U('C'), cC);
+    let on = true, mx = .5, my = .5, tx = .5, ty = .5;
+    new IntersectionObserver(es => on = es[0].isIntersecting).observe(cv);
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth; ty = 1 - e.clientY / innerHeight; });
+    const size = () => { const d = Math.min(devicePixelRatio, 1.25), w = cv.clientWidth, h = cv.clientHeight; cv.width = Math.max(1, w * d * .6); cv.height = Math.max(1, h * d * .6); gl.viewport(0, 0, cv.width, cv.height); };
+    size(); new ResizeObserver(size).observe(cv);
+    const t0 = performance.now();
+    (function f(now) { requestAnimationFrame(f); if (!on) return; mx += (tx - mx) * .03; my += (ty - my) * .03;
+      gl.uniform2f(U('r'), cv.width, cv.height); gl.uniform1f(U('t'), reduce ? 8 : (now - t0) / 1000 + 8); gl.uniform2f(U('m'), mx, my); gl.drawArrays(gl.TRIANGLES, 0, 3); })(t0);
+  }
+  mist(document.getElementById('mist'), [.36, .16, .78], [.62, .5, .98], [.55, .32, 1.]);
+  mist(document.getElementById('mist2'), [.2, .22, .7], [.6, .45, .95], [.35, .4, 1.]);
+})();
+</script>
+</body>
+</html>
