@@ -224,6 +224,103 @@ button,input{font-family:inherit}
 .apps .card:nth-child(n+3) .nm span{font-size:clamp(17px,1.45vw,24px)}
 @media (max-width:900px){.apps .card:nth-child(n+3) .nm span{font-size:clamp(20px,5vw,28px)}}
 .pill svg,.btn b,.round,.unlock svg{flex:none}
+
+/* ---------- grille des sites : 2 puis 3 puis 2, filtres par style ---------- */
+.sites{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(26px,3vw,40px);transition:opacity .26s}
+.sites .card{grid-column:span 3;aspect-ratio:16/10}
+.sites .card:nth-child(n+3):nth-child(-n+5){grid-column:span 2;aspect-ratio:4/3}
+.sites.filtered .card{grid-column:span 3!important;aspect-ratio:16/10!important}
+.sites.fading{opacity:0}
+.sites .card[hidden]{display:none}
+@media (max-width:900px){.sites{grid-template-columns:minmax(0,1fr)}.sites .card,.sites.filtered .card{grid-column:1!important;aspect-ratio:4/3!important}}
+.chips button{padding:9px 16px;border-radius:99px;font-size:13px;font-weight:400;color:#fff;transition:background .3s,color .3s}
+.chips button:hover{background:rgba(255,255,255,.08)}
+.chips button.on{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+@media (max-width:760px){.chips button{white-space:nowrap;flex:none}}
+.sites .card:nth-child(n+3):nth-child(-n+5) .nm{max-width:52%}
+.sites .card:nth-child(n+3):nth-child(-n+5) .nm span{font-size:clamp(17px,1.45vw,24px)}
+
+/* ---------- carrousel des langages et outils ---------- */
+.stack{padding:clamp(90px,11vw,160px) 0 0}
+.stk-h{text-align:center;padding:0 var(--pad)}
+.stk-h .k{font:400 11px/1 var(--fut);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.stk-h h2{margin:14px 0 0;font:400 clamp(26px,3.4vw,54px)/1.08 var(--fut);letter-spacing:-.035em;color:#fff}
+.tools{margin-top:clamp(30px,4vw,50px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ttr{display:flex;width:max-content;animation:tools 38s linear infinite}
+.tools:hover .ttr{animation-play-state:paused}
+.tset{display:flex;gap:clamp(12px,1.4vw,18px);padding-right:clamp(12px,1.4vw,18px)}
+@keyframes tools{to{transform:translateX(-50%)}}
+.tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:clamp(120px,11vw,160px);aspect-ratio:1;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,rgba(167,139,250,.14),rgba(255,255,255,.02) 60%);color:#fff;transition:border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.tool svg{width:clamp(30px,2.6vw,40px);height:clamp(30px,2.6vw,40px);filter:drop-shadow(0 0 14px rgba(196,181,253,.35))}
+.tool b{font:400 12px/1 var(--fut);letter-spacing:.02em;color:#fff}
+.tool:hover{border-color:rgba(167,139,250,.55);transform:translateY(-4px);box-shadow:0 20px 50px -24px rgba(124,58,237,.7)}
+@media (prefers-reduced-motion:reduce){.ttr{animation:none}}
+.stack + .band{margin-top:clamp(56px,6vw,90px)}
+
+/* ---------- apps : toutes les vidéos en 16:9 ---------- */
+.apps .card,.apps .card:nth-child(-n+2){aspect-ratio:16/9}
+@media (max-width:900px){.apps .card,.apps .card:nth-child(-n+2){aspect-ratio:16/9}}
+.apps .card:nth-child(n+3) .nm{max-width:55%}
+.apps .card:nth-child(n+3) .nm small{font-size:9px}
+
+/* ---------- brief de projet ---------- */
+.brief{padding:clamp(90px,11vw,160px) var(--pad) 0}
+.bf-card{position:relative;max-width:880px;margin:0 auto;padding:clamp(26px,4vw,52px);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);background:radial-gradient(90% 60% at 15% 0%,rgba(124,58,237,.22),transparent 60%),radial-gradient(70% 50% at 100% 100%,rgba(167,139,250,.12),transparent 60%),rgba(255,255,255,.02);overflow:hidden;isolation:isolate}
+.bf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.bf-top h2{margin:0;font:500 clamp(28px,3.4vw,46px)/1.05 var(--fut);letter-spacing:-.035em;color:#fff}
+.bf-top p{margin:12px 0 0;max-width:46ch;font:300 14px/1.65 var(--fut);color:#fff}
+.bf-step{flex:none;font:400 13px/1 var(--fut);color:#fff;white-space:nowrap}.bf-step b{font:500 clamp(30px,3vw,42px)/1 var(--fut);letter-spacing:-.04em}
+.bf-bar{height:3px;margin:26px 0 8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.bf-bar i{display:block;height:100%;width:33.34%;border-radius:9px;background:linear-gradient(90deg,var(--vi3),var(--vi2));box-shadow:0 0 18px rgba(167,139,250,.7);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.bf-pane{display:none}.bf-pane.on{display:block;animation:bfin .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes bfin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bf-q{display:flex;align-items:center;gap:14px;margin:34px 0 16px;font:400 12px/1 var(--fut);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.bf-q em{font-style:normal;color:#fff;opacity:.55}
+.bf-needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bf-need{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-height:128px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.025);text-align:left;transition:border-color .3s,background .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.bf-need:hover{border-color:rgba(167,139,250,.45);transform:translateY(-2px)}
+.bf-need svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bf-need b{font:400 15px/1.2 var(--fut);color:#fff}
+.bf-tick{position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);transition:background .3s,border-color .3s}
+.bf-need.on{border-color:var(--vi);background:linear-gradient(160deg,rgba(124,58,237,.3),rgba(124,58,237,.06));box-shadow:0 20px 50px -30px rgba(124,58,237,.9)}
+.bf-need.on .bf-tick{border-color:var(--vi);background:var(--vi3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat}
+.bf-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border:1px solid var(--line);border-radius:calc(var(--r) - 4px);background:rgba(255,255,255,.02)}
+.bf-pills button{padding:14px 10px;border-radius:calc(var(--r) - 8px);font:400 14px/1.2 var(--fut);color:#fff;transition:background .3s,box-shadow .3s}
+.bf-pills button:hover{background:rgba(255,255,255,.06)}
+.bf-pills button.on{background:rgba(167,139,250,.22);box-shadow:inset 0 0 0 1px var(--vi)}
+.bf-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bf-fields.one{grid-template-columns:1fr}
+.bf-fields label{display:flex;flex-direction:column;gap:9px;font:400 12px/1 var(--fut);color:#fff}
+.bf-fields input,.bf-fields textarea{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:#fff;font:300 15px/1.5 var(--fut);outline:none;resize:vertical;transition:border-color .3s,background .3s}
+.bf-fields input:focus,.bf-fields textarea:focus{border-color:var(--vi);background:rgba(167,139,250,.08)}
+.bf-next{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:60px;margin-top:30px;border-radius:99px;background:linear-gradient(100deg,var(--vi3),#9b6cf6 55%,var(--vi2));color:#fff;font:500 16px/1 var(--fut);box-shadow:0 18px 50px -20px rgba(124,58,237,.9);transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .3s,opacity .3s}
+.bf-next svg{width:18px;height:18px;transition:transform .4s}
+.bf-next:hover{transform:translateY(-2px);filter:brightness(1.08)}.bf-next:hover svg{transform:translateX(4px)}
+.bf-next:disabled{opacity:.35;cursor:not-allowed;transform:none;filter:none}
+.bf-nav{display:flex;align-items:center;gap:16px}.bf-nav .bf-next{flex:1}
+.bf-back{margin-top:30px;padding:0 6px;height:60px;font:400 14px/1 var(--fut);color:#fff;white-space:nowrap}
+@media (max-width:760px){.bf-needs{grid-template-columns:1fr 1fr}.bf-pills{grid-template-columns:1fr 1fr}.bf-fields{grid-template-columns:1fr}.bf-need{min-height:112px;padding:16px}.bf-need b{font-size:14px}.bf-top{flex-direction:column-reverse;gap:8px}}
+
+/* ---------- bouton WhatsApp flottant : lumière qui fait le tour + point « en ligne » ---------- */
+@property --fa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;display:block;width:64px;height:64px;padding:2px;border-radius:20px;background:conic-gradient(from var(--fa),rgba(255,255,255,.08) 0deg,rgba(255,255,255,.08) 200deg,#c4b5fd 280deg,#fff 320deg,#4ade80 345deg,rgba(255,255,255,.08) 360deg);box-shadow:0 18px 44px -14px rgba(124,58,237,.75),0 0 0 1px rgba(255,255,255,.06);animation:faspin 3.2s linear infinite;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.fab:hover{transform:translateY(-3px) scale(1.04)}
+.fab-in{display:grid;place-items:center;width:100%;height:100%;border-radius:18px;background:radial-gradient(120% 100% at 30% 0%,#2a1f4a,#0d0b14 70%);color:#fff}
+.fab-in svg{width:28px;height:28px;filter:drop-shadow(0 0 10px rgba(74,222,128,.55))}
+.fab-dot{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:3px solid var(--bg);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:fapulse 2s ease-out infinite}
+@keyframes faspin{to{--fa:360deg}}
+@keyframes fapulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 12px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (max-width:760px){.fab{width:56px;height:56px;border-radius:18px}.fab-in{border-radius:16px}.fab-in svg{width:25px;height:25px}}
+@media (prefers-reduced-motion:reduce){.fab,.fab-dot{animation:none}}
+@media (max-width:760px){.bf-nav{flex-direction:column-reverse;gap:0}.bf-nav .bf-next{width:100%;flex:none}.bf-back{margin-top:6px;height:44px}.bf-next{height:56px;font-size:15px;margin-top:24px}.fab{width:52px;height:52px;border-radius:16px}.fab-in{border-radius:14px}.fab-in svg{width:24px;height:24px}.bf-card{padding:24px 18px 22px}}
+@media (min-width:1200px){.bf-card{max-width:960px}}
+
+.bf-bar{position:relative;overflow:visible}
+.bf-bar i#bfBar{width:33.34%}
+.bf-dots{position:absolute;inset:0;pointer-events:none}
+.bf-dots i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#17151f;border:1.5px solid rgba(255,255,255,.3);transform:translate(-50%,-50%);transition:background .4s,border-color .4s,box-shadow .4s}
+.bf-dots i:nth-child(1){left:33.33%}.bf-dots i:nth-child(2){left:66.66%}.bf-dots i:nth-child(3){left:calc(100% - 6px)}
+.bf-dots i.on{background:var(--vi2);border-color:var(--vi2);box-shadow:0 0 12px rgba(167,139,250,.9)}
+.bf-send.off{opacity:.35;cursor:not-allowed;transform:none!important;filter:none!important}
 </style>
 </head>
 <body>
@@ -249,31 +346,70 @@ button,input{font-family:inherit}
     <div class="scrolly fade" style="--dl:1.4s"><i></i><span data-t="scroll">Défiler</span></div>
   </section>
 
-  <div class="mq" data-speed="1"><div class="tr"></div></div>
 
   <section class="blk" id="sites">
-    <div class="sh rv"><div><span class="k" data-t="s0k">Sites cinématiques</span><h2 data-t="s0">Chaque style, <span class="serif vg">son film.</span></h2></div><p data-t="s0p">Des démos complètes. Celles marquées « En ligne » s'ouvrent tout de suite ; les autres se regardent en vidéo.</p></div>
+    <div class="sh rv"><div><span class="k" data-t="s0k">Sites cinématiques</span><h2 data-t="s0">Chaque style, <span class="serif vg">son film.</span></h2></div></div>
     <div class="chips rv" id="chips"></div>
-    <div id="groups"></div>
+    <div class="sites" id="sitegrid"></div>
   </section>
 
+  <section class="stack" id="outils" aria-labelledby="t0">
+    <div class="stk-h rv"><span class="k" data-t="t0k">Langages et outils</span><h2 id="t0" data-t="t0">Ce qu'on utilise <span class="serif">pour construire.</span></h2></div>
+    <div class="tools" id="tools"><div class="ttr"></div></div>
+  </section>
   <section class="band" id="apps">
     <div class="mistcss"></div>
     <canvas class="mist" id="mist2" aria-hidden="true"></canvas>
     <span class="k" data-t="a0k">Apps web & CRM</span>
     <h2 data-t="a0">Des outils <span class="serif vg">qui travaillent.</span></h2>
-    <p data-t="a0p">Prise de rendez-vous, commande à table, suivi, finances : des apps simples, créées pour ma boutique Etsy, qui marchent sur téléphone et ordinateur.</p>
+    <p data-t="a0p">CRM, commande à table, gestion de locations, investissement immobilier, mariage : des apps simples, créées pour ma boutique Etsy, qui marchent sur téléphone et ordinateur.</p>
   </section>
-  <div class="mq sm" data-speed="-1.2" data-set="apps"><div class="tr"></div></div>
   <section class="blk" style="padding-top:10px"><div class="apps" id="appgrid"></div></section>
+  <section class="brief" id="brief" aria-labelledby="bf-t">
+    <div class="bf-card rv">
+      <div class="bf-top">
+        <div><h2 id="bf-t" data-t="bf0">Brief de projet</h2><p data-t="bf1">Une minute, en 3 étapes. Le brief part ensuite tout rédigé sur WhatsApp.</p></div>
+        <span class="bf-step"><span data-t="bfS">Étape</span> <b id="bfN">1</b>/3</span>
+      </div>
+      <div class="bf-bar"><i id="bfBar"></i><span class="bf-dots"><i></i><i></i><i></i></span></div>
+      <div class="bf-steps" id="bfSteps">
+        <div class="bf-pane on" data-p="1">
+          <h3 class="bf-q"><em>01</em><span data-t="bfQ1">De quoi avez-vous besoin ?</span></h3>
+          <div class="bf-needs" id="bfNeeds"></div>
+          <h3 class="bf-q"><em>02</em><span data-t="bfQ2">Budget, à peu près</span></h3>
+          <div class="bf-pills" id="bfBudget"></div>
+          <button type="button" class="bf-next" data-go="2" id="bfNext1"><span data-t="bfN1">Suivant : vous</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="bf-pane" data-p="2">
+          <h3 class="bf-q"><em>03</em><span data-t="bfQ3">À propos de vous</span></h3>
+          <div class="bf-fields">
+            <label><span data-t="bfL1">Votre nom *</span><input id="bfName" type="text" autocomplete="name" maxlength="80"></label>
+            <label><span data-t="bfL2">Entreprise ou projet</span><input id="bfCo" type="text" autocomplete="organization" maxlength="80"></label>
+          </div>
+          <h3 class="bf-q"><em>04</em><span data-t="bfQ4">Pour quand ?</span></h3>
+          <div class="bf-pills" id="bfTime"></div>
+          <div class="bf-nav"><button type="button" class="bf-back" data-go="1" data-t="bfB">← Retour</button><button type="button" class="bf-next" data-go="3" id="bfNext2"><span data-t="bfN2">Suivant : votre projet</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+        <div class="bf-pane" data-p="3">
+          <h3 class="bf-q"><em>05</em><span data-t="bfQ5">Votre projet en quelques mots</span></h3>
+          <div class="bf-fields one">
+            <label><span data-t="bfL3">Ce que vous imaginez *</span><textarea id="bfMsg" rows="4" maxlength="800"></textarea></label>
+            <label><span data-t="bfL4">Un site qui vous inspire (facultatif)</span><input id="bfRef" type="text" inputmode="url" maxlength="200"></label>
+          </div>
+          <div class="bf-nav"><button type="button" class="bf-back" data-go="2" data-t="bfB">← Retour</button><a class="bf-next bf-send" id="bfSend" href="#" target="_blank" rel="noopener"><span data-t="bfN3">Envoyer sur WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="mq" data-speed="1.4" data-set="cta"><div class="tr"></div></div>
-  <div class="cta rv"><p style="margin:0 auto;max-width:520px;color:#c9c5d6" data-t="ctap">Un projet de site ou d'app ? Écrivez-moi en deux lignes, je vous réponds avec une idée de mise en scène et un prix.</p><a class="btn wa" href="#" target="_blank" rel="noopener"><span data-t="ctab">Écrire sur WhatsApp</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a></div>
-  <div class="fl"><span>© 2026 Ovich Studio</span><span data-t="demo">Démos fictives : marques, produits et prix inventés.</span><span id="flinks"></span></div>
+  <div class="cta rv"><p style="margin:0 auto;max-width:520px;color:#c9c5d6" data-t="ctap">Un projet de site ou d'app ? Écrivez-moi en deux lignes, je vous réponds avec une idée de mise en scène et un prix.</p></div>
+  <div class="fl"><span>© 2026 Ovich Studio</span><span data-t="demo">Morocco · Working worldwide</span><span id="flinks"></span></div>
 </footer>
 
+<a class="fab wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="fab-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2C6.6 2.2 2.2 6.5 2.2 11.8c0 1.9.5 3.6 1.5 5.2L2.2 21.8l4.9-1.5c1.5.8 3.2 1.3 4.9 1.3 5.4 0 9.8-4.3 9.8-9.7S17.4 2.2 12 2.2Zm0 17.6c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-2.9.9.9-2.8-.2-.3a7.8 7.8 0 0 1-1.3-4.4c0-4.3 3.6-7.8 8.1-7.8s8.1 3.5 8.1 7.8-3.6 8-8 8Zm4.4-5.8c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.4 3.9 3.4 2 .8 2.4.6 2.8.6.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.2Z"/></svg></span><i class="fab-dot"></i></a>
 <div id="prof" aria-hidden="true">
   <div class="bk" data-close></div>
   <aside class="pn" role="dialog" aria-modal="true" aria-label="Profil">
@@ -302,7 +438,10 @@ const CONFIG = {
   email: "",                  // ex. ton e-mail pro (vide = caché)
   etsy: "",                   // ex. lien de ta boutique Etsy (vide = caché)
   instagram: "",
-  linkedin: ""
+  linkedin: "",
+  // Fourchettes de budget du brief (la dernière option « Pas sûr » est ajoutée seule)
+  budgets: ["Moins de 200 $", "200 – 500 $", "500 – 800 $"],
+  budgetsEN: ["Under $200", "$200 – $500", "$500 – $800"]
 };
 
 /* PROJETS. Image et vidéo dans assets/media/ (id.jpg, id.mp4). url = démo en ligne ; "" = vidéo. */
@@ -312,13 +451,13 @@ const PROJECTS = {
   aurel:   { name: "Aurel",               url: "https://dotink1.github.io/aurel/index-test.html" },
   novara:  { name: "Novara Drive",        url: "https://dotink1.github.io/novara/" },
   sable:   { name: "Sable Drive",         url: "" },
-  brasa:   { name: "Brasa Athletic Club", url: "" },
+  brasa:   { name: "Brasa Athletic Club", url: "https://dotink1.github.io/brasa/" },
   maravel: { name: "Maravel",             url: "" },
   elevia:  { name: "Elevia",              url: "" },
   pizza:   { name: "Pizza Napoli",        url: "" },
-  care:    { name: "Family Care Planner", url: "" },
-  payoff:  { name: "PayoffPath",          url: "" },
-  chalet:  { name: "Guide du chalet",     url: "" }
+  flipdesk: { name: "FlipDesk",           url: "" },
+  haven:    { name: "Haven",              url: "" },
+  velours:  { name: "Velours",            url: "" }
 };
 /* Les sites, rangés par style. Chaque style a son titre qui défile. */
 const GROUPS = [
@@ -328,19 +467,23 @@ const GROUPS = [
   { id: "sport", items: ["brasa"] },
   { id: "hotel", items: ["maravel"] }
 ];
-const APPS = ["elevia", "pizza", "care", "payoff", "chalet"];
+const APPS = ["elevia", "pizza", "flipdesk", "haven", "velours"];
 
 const TXT = {
   fr: {
     g_moto: "Moto & detailing", g_luxe: "Mode & luxe", g_auto: "Automobile", g_sport: "Sport & fitness", g_hotel: "Hôtellerie de luxe",
     orion: "Covering et detailing moto", vintera: "Boutique streetwear", aurel: "Maison horlogère", novara: "Location de voitures premium",
     sable: "Location de voitures", brasa: "Salle de sport", maravel: "Villas et resort de luxe",
-    elevia: "CRM pour coachs", pizza: "Commande à table", care: "Carnet pour aidants", payoff: "Plan de remboursement", chalet: "Livret d'accueil",
+    elevia: "CRM pour coachs", pizza: "Commande à table", flipdesk: "Investissement immobilier", haven: "Gestion de locations", velours: "Organisation de mariage",
     mqApps: ["CRM", "Rendez-vous", "Commande à table", "Suivi", "Finances", "Livret d'accueil"],
     mqCta: ["Un projet en tête", "Écrivez-moi"],
-    live: "En ligne", video: "Vidéo", proj: n => n > 1 ? `${n} projets` : `${n} projet`,
+    live: "En ligne", video: "Vidéo", soon: "Vidéo bientôt", all: "Tous", proj: n => n > 1 ? `${n} projets` : `${n} projet`,
     open: "Ouvrir la démo", play: "Voir la vidéo",
     wa: n => `Bonjour Ovich Studio, le projet « ${n} » m'intéresse. Pouvez-vous m'en dire plus ?`,
+    bNeeds: ["Site cinématique", "App web ou CRM", "Boutique en ligne", "3D et motion", "Pas encore sûr"],
+    bTimes: ["Dès que possible", "Ce mois-ci", "Dans 1 à 3 mois", "Flexible"], bUnsure: "Pas sûr",
+    bMsg: b => `Bonjour Ovich Studio, voici mon brief :\n• Besoin : ${b.needs}\n• Budget : ${b.budget}\n• Délai : ${b.time}\n• Nom : ${b.name}${b.co ? `\n• Entreprise : ${b.co}` : ''}${b.msg ? `\n• Projet : ${b.msg}` : ''}${b.ref ? `\n• Inspiration : ${b.ref}` : ''}`,
+    bNone: "non précisé",
     wa0: "Bonjour Ovich Studio, j'ai un projet de site et j'aimerais en parler."
   },
   en: {
@@ -350,26 +493,35 @@ const TXT = {
     cta1: "See the sites", cta2: "or explore the web apps →", scroll: "Scroll",
     s0k: "Cinematic sites", s0: "Every style, <span class=\"serif vg\">its own film.</span>",
     s0p: "Complete demos. Those marked “Live” open right away; the others play as a video.",
+    t0k: "Languages & tools", t0: "What we use <span class=\"serif\">to build.</span>",
     a0k: "Web apps & CRM", a0: "Tools <span class=\"serif vg\">that work.</span>",
-    a0p: "Booking, table ordering, tracking, finance: simple apps made for my Etsy shop, running on phone and computer.",
+    a0p: "CRM, table ordering, rental management, real estate investing, weddings: simple apps made for my Etsy shop, running on phone and computer.",
     ctap: "A website or app project? Tell me about it in two lines and I'll reply with a staging idea and a price.",
-    ctab: "Message on WhatsApp", demo: "Fictional demos: brands, products and prices made up.", close: "Close ✕",
+    ctab: "Message on WhatsApp", demo: "Morocco · Working worldwide", close: "Close ✕",
     p1: "Websites you <span class=\"serif vg\">watch</span>, not just read.",
     p2: "Ovich Studio designs cinematic showcase websites: a film or 3D scene that moves as you scroll, a polished phone version and direct contact on WhatsApp. I also build simple, ready-to-use web apps.",
     s1: "Custom cinematic website", s1p: "On quote", s2: "Ready-to-customise theme", s2p: "Based on the demos", s3: "Web app or CRM", s3p: "On request", s4: "Languages",
     g_moto: "Motorbike & detailing", g_luxe: "Fashion & luxury", g_auto: "Automotive", g_sport: "Sport & fitness", g_hotel: "Luxury hospitality",
     orion: "Motorcycle wrap & detailing", vintera: "Streetwear shop", aurel: "Watchmaking house", novara: "Premium car rental",
     sable: "Car rental", brasa: "Gym", maravel: "Luxury villas & resort",
-    elevia: "CRM for coaches", pizza: "Table ordering", care: "Caregiver planner", payoff: "Debt payoff plan", chalet: "Welcome book",
+    elevia: "CRM for coaches", pizza: "Table ordering", flipdesk: "Real estate investing", haven: "Rental management", velours: "Wedding planner",
     mqApps: ["CRM", "Booking", "Table ordering", "Tracking", "Finance", "Welcome book"],
     mqCta: ["Got a project", "Message me"],
-    live: "Live", video: "Video", proj: n => n > 1 ? `${n} projects` : `${n} project`,
+    live: "Live", video: "Video", soon: "Video soon", all: "All", proj: n => n > 1 ? `${n} projects` : `${n} project`,
     open: "Open the demo", play: "Watch the video",
     wa: n => `Hello Ovich Studio, I'm interested in the "${n}" project. Could you tell me more?`,
+    bNeeds: ["Cinematic website", "Web app or CRM", "Online store", "3D & motion", "Not sure yet"],
+    bTimes: ["As soon as possible", "This month", "In 1 to 3 months", "Flexible"], bUnsure: "Not sure",
+    bMsg: b => `Hello Ovich Studio, here is my brief:\n• Need: ${b.needs}\n• Budget: ${b.budget}\n• Timing: ${b.time}\n• Name: ${b.name}${b.co ? `\n• Company: ${b.co}` : ''}${b.msg ? `\n• Project: ${b.msg}` : ''}${b.ref ? `\n• Inspiration: ${b.ref}` : ''}`,
+    bNone: "not specified",
+    bf0: "Project brief", bf1: "About a minute, in 3 steps. The brief then goes out ready-written on WhatsApp.", bfS: "Step",
+    bfQ1: "What do you need?", bfQ2: "Budget, roughly", bfN1: "Next: about you", bfQ3: "About you", bfL1: "Your name *", bfL2: "Company or project",
+    bfQ4: "When for?", bfB: "← Back", bfN2: "Next: your project", bfQ5: "Your project in a few words", bfL3: "What you have in mind *", bfL4: "A site that inspires you (optional)", bfN3: "Send on WhatsApp",
     wa0: "Hello Ovich Studio, I have a website project and would like to talk about it."
   }
 };
-const NAME_EN = { chalet: "Chalet guide" };
+const TOOLS = [["JavaScript", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z\"/></svg>"], ["HTML5", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z\"/></svg>"], ["UX/UI", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"15\" rx=\"2.5\"/><path d=\"M2.5 8h19\"/><circle cx=\"5.5\" cy=\"5.8\" r=\".6\" fill=\"currentColor\"/><circle cx=\"7.8\" cy=\"5.8\" r=\".6\" fill=\"currentColor\"/><path d=\"M12 12.2l7.5 3-3.2 1.1-1.1 3.2z\"/></svg>"], ["Firebase", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z\"/></svg>"], ["Supabase", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z\"/></svg>"], ["Three.js", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z\"/></svg>"], ["React", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z\"/></svg>"], ["Python", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088\"/></svg>"], ["AJAX", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18.5 2.8v4.3h-4.3\"/><path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M5.5 21.2v-4.3h4.3\"/></svg>"], ["Claude", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z\"/></svg>"], ["Figma", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z\"/></svg>"]];
+const NAME_EN = {};
 </script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script>
@@ -392,22 +544,27 @@ const NAME_EN = { chalet: "Chalet guide" };
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>',
     lock: '<svg class="shut" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><svg class="open" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>'
   };
-  const card = id => { const p = PROJECTS[id]; return `<article class="card rv" data-id="${id}" data-go="${p.url}">
-    <img src="assets/media/${id}.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="assets/media/${id}.mp4"></video><i class="sheen"></i>
-    <span class="badge${p.url ? ' live' : ''}" data-x="${p.url ? 'live' : 'video'}"></span>
+  const GOF = {}; GROUPS.forEach(g => g.items.forEach(id => GOF[id] = g.id));
+  const card = id => { const p = PROJECTS[id], vid = p.video !== false, kind = p.url ? 'live' : vid ? 'video' : 'soon'; return `<article class="card rv${vid ? '' : ' novid'}" data-id="${id}" data-go="${p.url}" data-g="${GOF[id] || ''}">
+    <img src="assets/media/${id}.jpg" alt="" loading="lazy" decoding="async">${vid ? `<video muted loop playsinline preload="none" data-src="assets/media/${id}.mp4"></video>` : ''}<i class="sheen"></i>
+    <span class="badge${p.url ? ' live' : ''}" data-x="${kind}"></span>
     <h3 class="nm"><small data-x="${id}"></small><span data-nm="${id}">${p.name}</span></h3>
-    <div class="ctl"><a class="unlock" data-wa="${id}" href="#" target="_blank" rel="noopener">${I.lock}<span>Unlock</span></a>${p.url ? `<a class="round" href="${p.url}" target="_blank" rel="noopener" data-a="open">${I.arrow}</a>` : `<button class="round" type="button" data-v="${id}" data-a="play">${I.play}</button>`}</div></article>`; };
-  $('#groups').innerHTML = GROUPS.map((g, i) => `<div class="group" id="g-${g.id}">
-    <div class="gh rv"><span data-x="g_${g.id}"></span><span data-n="${g.items.length}"></span></div>
-    <div class="mq" data-speed="${i % 2 ? -1 : 1}" data-set="g_${g.id}"><div class="tr"></div></div>
-    <div class="grid${g.items.length === 1 ? ' one' : ''}">${g.items.map(card).join('')}</div></div>`).join('');
-  $('#chips').innerHTML = GROUPS.map(g => `<a href="#g-${g.id}" data-x="g_${g.id}"></a>`).join('');
+    <div class="ctl"><a class="unlock" data-wa="${id}" href="#" target="_blank" rel="noopener">${I.lock}<span>Unlock</span></a>${p.url ? `<a class="round" href="${p.url}" target="_blank" rel="noopener" data-a="open">${I.arrow}</a>` : vid ? `<button class="round" type="button" data-v="${id}" data-a="play">${I.play}</button>` : ''}</div></article>`; };
+  $('#sitegrid').innerHTML = GROUPS.flatMap(g => g.items).map(card).join('');
+  $('#chips').innerHTML = `<button type="button" class="on" data-f="" data-x="all"></button>` + GROUPS.map(g => `<button type="button" data-f="${g.id}" data-x="g_${g.id}"></button>`).join('');
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (!b) return; const f = b.dataset.f;
+    $$('#chips [data-f]').forEach(x => x.classList.toggle('on', x === b));
+    const g = $('#sitegrid'); g.classList.add('fading');
+    setTimeout(() => { g.classList.toggle('filtered', !!f); $$('#sitegrid .card').forEach(c => { c.hidden = !!f && c.dataset.g !== f; if (!c.hidden) c.classList.add('in'); }); g.classList.remove('fading'); }, 260);
+  });
   $('#appgrid').innerHTML = APPS.map(card).join('');
+  { const one = TOOLS.map(([n, i]) => `<span class="tool">${i}<b>${n}</b></span>`).join(''); $('#tools .ttr').innerHTML = `<div class="tset">${one}</div><div class="tset" aria-hidden="true">${one}</div>`; }
 
   /* ---- textes qui défilent : remplis selon la langue ---- */
   function fillMarquees(T) {
     $$('.mq').forEach(m => {
-      const set = m.dataset.set, words = !set ? GROUPS.map(g => T['g_' + g.id]) : set === 'apps' ? T.mqApps : set === 'cta' ? T.mqCta : [T[set], T[set]];
+      const set = m.dataset.set, words = set === 'apps' ? T.mqApps : set === 'cta' ? T.mqCta : GROUPS.map(g => T['g_' + g.id]);
       const one = words.map((w, i) => i % 2 ? `<em>${w}</em><i></i>` : `${w}<i></i>`).join('');
       let html = `<span>${one}</span>`; m.querySelector('.tr').innerHTML = html.repeat(6);
     });
@@ -439,6 +596,7 @@ const NAME_EN = { chalet: "Chalet guide" };
     $$('#lang span').forEach(b => b.classList.toggle('on', b.dataset.l === l));
     $$('#h1 .l').forEach(words);
     fillMarquees(T);
+    if (window.__renderBrief) window.__renderBrief(T);
     try { localStorage.setItem('ovich-lang', l); } catch (e) {}
   }
   const extra = [['email', v => 'mailto:' + v, 'E-mail'], ['etsy', v => v, 'Etsy'], ['instagram', v => v, 'Instagram'], ['linkedin', v => v, 'LinkedIn']].filter(([k]) => CONFIG[k]);
@@ -451,12 +609,60 @@ const NAME_EN = { chalet: "Chalet guide" };
   window.__setLang = setLang;
 
   /* ---- défilement doux ---- */
+
+  /* ---- brief de projet : 3 étapes, envoi tout rédigé sur WhatsApp ---- */
+  const BI = [
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M10 8.6v5.8l5-2.9z"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="4.5" rx="1.5"/><rect x="13.5" y="10.5" width="7.5" height="10.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9.2"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>'
+  ];
+  const bf = { step: 1, needs: new Set(), budget: -1, time: -1 };
+  function renderBrief(T) {
+    const L = document.documentElement.lang === 'en';
+    const budgets = [...(L ? CONFIG.budgetsEN : CONFIG.budgets), T.bUnsure];
+    $('#bfNeeds').innerHTML = T.bNeeds.map((n, i) => `<button type="button" class="bf-need${bf.needs.has(i) ? ' on' : ''}" data-i="${i}" aria-pressed="${bf.needs.has(i)}">${BI[i]}<b>${n}</b><i class="bf-tick"></i></button>`).join('');
+    $('#bfBudget').innerHTML = budgets.map((n, i) => `<button type="button" class="${bf.budget === i ? 'on' : ''}" data-i="${i}" aria-pressed="${bf.budget === i}">${n}</button>`).join('');
+    $('#bfTime').innerHTML = T.bTimes.map((n, i) => `<button type="button" class="${bf.time === i ? 'on' : ''}" data-i="${i}" aria-pressed="${bf.time === i}">${n}</button>`).join('');
+    briefState();
+  }
+  function briefText() {
+    const T = TXT[document.documentElement.lang] || TXT.fr, L = document.documentElement.lang === 'en';
+    const budgets = [...(L ? CONFIG.budgetsEN : CONFIG.budgets), T.bUnsure];
+    const v = id => $(id).value.trim();
+    return T.bMsg({ needs: [...bf.needs].sort().map(i => T.bNeeds[i]).join(', ') || T.bNone, budget: budgets[bf.budget] || T.bNone, time: T.bTimes[bf.time] || T.bNone, name: v('#bfName'), co: v('#bfCo'), msg: v('#bfMsg'), ref: v('#bfRef') });
+  }
+  function briefState() {
+    const v1 = bf.needs.size > 0 && bf.budget >= 0, v2 = !!$('#bfName').value.trim() && bf.time >= 0, v3 = !!$('#bfMsg').value.trim();
+    $('#bfNext1').disabled = !v1; $('#bfNext2').disabled = !v2;
+    $('#bfSend').classList.toggle('off', !v3); $('#bfSend').setAttribute('aria-disabled', !v3);
+    const done = 1 + (bf.needs.size > 0 ? 1 : 0) + (bf.budget >= 0 ? 1 : 0);
+    $('#bfBar').style.width = (done / 3 * 100) + '%';
+    $('#bfN').textContent = done;
+    $$('#brief .bf-dots i').forEach((d, i) => d.classList.toggle('on', i < done));
+    $('#bfSend').href = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(briefText())}` : '#';
+  }
+  function briefGo(n) {
+    bf.step = n; briefState();
+    $$('.bf-pane').forEach(p => p.classList.toggle('on', +p.dataset.p === n));
+    const top = $('#brief').getBoundingClientRect().top;
+    if (top < 0) { const y = top + scrollY - $('#hd').offsetHeight - 16; lenis ? lenis.scrollTo(y, { duration: .8 }) : scrollTo({ top: y, behavior: 'smooth' }); }
+    const f = $(`.bf-pane[data-p="${n}"] input, .bf-pane[data-p="${n}"] textarea`); if (f && n > 1) setTimeout(() => f.focus({ preventScroll: true }), 350);
+  }
+  $('#bfNeeds').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; bf.needs.has(i) ? bf.needs.delete(i) : bf.needs.add(i); b.classList.toggle('on', bf.needs.has(i)); b.setAttribute('aria-pressed', bf.needs.has(i)); briefState(); });
+  ['#bfBudget', '#bfTime'].forEach(sel => $(sel).addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; bf[sel === '#bfBudget' ? 'budget' : 'time'] = +b.dataset.i; $$(sel + ' button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); briefState(); }));
+  $$('#brief [data-go]').forEach(b => b.addEventListener('click', () => { if (!b.disabled) briefGo(+b.dataset.go); }));
+  $$('#brief input, #brief textarea').forEach(i => i.addEventListener('input', briefState));
+  $('#bfName').addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#bfNext2').disabled) briefGo(3); });
+  $('#bfSend').addEventListener('click', e => { if ($('#bfSend').classList.contains('off')) { e.preventDefault(); $('#bfMsg').focus(); } });
+  if (!CONFIG.whatsapp) $('#bfSend').style.display = 'none';
+  window.__renderBrief = renderBrief; renderBrief(TXT[document.documentElement.lang] || TXT.fr);
   let lenis = null;
   if (!reduce && window.Lenis) { lenis = new Lenis({ duration: 1.2, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
   window.__lenis = lenis;
-  const goTo = sel => { const t = $(sel); if (!t) return; const y = t.getBoundingClientRect().top + scrollY - 80; lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' }); };
+  const goTo = sel => { let t = $(sel); if (!t) return; if (t.matches('section.blk')) t = t.firstElementChild || t; const y = Math.max(0, t.getBoundingClientRect().top + scrollY - $('#hd').offsetHeight - 24); lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' }); };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length < 2) return; e.preventDefault(); h === '#top' ? (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: 'smooth' })) : goTo(h); }));
-  document.addEventListener('click', e => { const a = e.target.closest('#chips a'); if (a) { e.preventDefault(); goTo(a.getAttribute('href')); } });
 
   /* ---- textes qui défilent : vitesse liée au défilement de la page ---- */
   const mqs = $$('.mq').map(m => ({ m, tr: m.querySelector('.tr'), sp: +m.dataset.speed || 1, x: 0 }));
@@ -484,7 +690,7 @@ const NAME_EN = { chalet: "Chalet guide" };
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); }
     else v.pause();
   }), { rootMargin: '10% 0px' });
-  $$('.card').forEach(c => vio.observe(c));
+  $$('.card').forEach(c => c.querySelector('video') && vio.observe(c));
   if (matchMedia('(hover:hover)').matches) $$('.card').forEach(c => {
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty('--ry', ((x - .5) * 6) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 6) + 'deg'); c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); });
     c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
@@ -500,7 +706,7 @@ const NAME_EN = { chalet: "Chalet guide" };
     const v = e.target.closest('[data-v]'); if (v) { openVideo(v.dataset.v); return; }
     if (e.target.closest('a,button')) return;
     const c = e.target.closest('.card'); if (!c) return;
-    if (c.dataset.go) c.querySelector('a.round').click(); else openVideo(c.dataset.id);
+    if (c.dataset.go) c.querySelector('a.round').click(); else if (!c.classList.contains('novid')) openVideo(c.dataset.id);
   });
   const closeV = () => { vm.classList.remove('on'); vmv.pause(); lenis && lenis.start(); };
   $('#vmx').addEventListener('click', closeV); vm.addEventListener('click', e => { if (e.target === vm) closeV(); });
