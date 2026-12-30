@@ -348,6 +348,10 @@ button,input{font-family:inherit}
 .pj-btn svg{width:15px;height:15px}
 .pj-btn:hover{border-color:var(--vi);background:rgba(167,139,250,.14)}
 .pj .unlock{height:46px}
+.ul-p{font-weight:600;padding-left:9px;border-left:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.pj .ul-n a{display:block;width:max-content;max-width:100%;padding:5px 0;text-decoration:underline;text-underline-offset:3px}.pj .ul-n a[hidden]{display:none}
+.pj .ul-n{margin:12px 0 0;font-size:12.5px;line-height:1.5;opacity:.78}
+@media (max-width:760px){.pj .unlock.priced{width:auto;padding:0 16px}.pj .unlock.priced span{display:inline}}
 /* appareils */
 .pj-media{position:relative}
 .pj-dev{position:relative;padding:0 9% 8% 0}
@@ -497,6 +501,7 @@ button,input{font-family:inherit}
    ========================================================= */
 const CONFIG = {
   whatsapp: "212669580515",   // numéro au format international, sans + ni espaces
+  paypalMe: "https://paypal.me/smaelovic",               // ton lien PayPal.Me : le prix du projet s'ajoute tout seul à la fin (vide = Unlock ouvre WhatsApp)
   email: "",                  // ex. ton e-mail pro (vide = caché)
   etsy: "",                   // ex. lien de ta boutique Etsy (vide = caché)
   instagram: "",
@@ -507,23 +512,27 @@ const CONFIG = {
 };
 
 /* PROJETS. Image et vidéo dans assets/media/ (id.jpg, id.mp4). url = lien du bouton (Etsy pour les thèmes) ; "" = le bouton ouvre la vidéo. */
+/* CODE SOURCE. price = prix en dollars, affiché sur le bouton Unlock (sans price : bouton Unlock seul).
+   paypal = un lien PayPal propre à ce projet, à montant fixe. Vide : c'est CONFIG.paypalMe qui sert,
+   et sans lui non plus, Unlock ouvre WhatsApp.
+   Seuls les liens https://www.paypal.com/... et https://paypal.me/... sont acceptés. */
 const PROJECTS = {
   avenue:   { name: "Avenue",             url: "https://www.etsy.com/listing/4649084431/3d-store-theme-for-shopify-interactive", shop: true },
   hangline: { name: "Hangline",           url: "https://www.etsy.com/listing/4649106846/3d-shopify-theme-curved-clothing-rail", shop: true },
-  proteeth: { name: "ProTeeth",           url: "" },
-  orion:   { name: "Orion",               url: "" },
-  vintera: { name: "Vintera",             url: "" },
-  aurel:   { name: "Aurel",               url: "" },
-  novara:  { name: "Novara Drive",        url: "" },
-  sable:   { name: "Sable Drive",         url: "" },
-  brasa:   { name: "Brasa Athletic Club", url: "" },
-  maravel: { name: "Maravel",             url: "" },
+  proteeth: { name: "ProTeeth",           url: "", price: 19, paypal: "" },
+  orion:   { name: "Orion",               url: "", price: 19, paypal: "" },
+  vintera: { name: "Vintera",             url: "", price: 17, paypal: "" },
+  aurel:   { name: "Aurel",               url: "", price: 12, paypal: "" },
+  novara:  { name: "Novara Drive",        url: "", price: 15, paypal: "" },
+  sable:   { name: "Sable Drive",         url: "", price: 15, paypal: "" },
+  brasa:   { name: "Brasa Athletic Club", url: "", price: 12, paypal: "" },
+  maravel: { name: "Maravel",             url: "", price: 15, paypal: "" },
   elevia:  { name: "Elevia",              url: "" },
-  pizza:   { name: "Pizza Napoli",        url: "" },
+  pizza:   { name: "Pizza Napoli",        url: "", price: 15, paypal: "" },
   flipdesk: { name: "FlipDesk",           url: "" },
   haven:    { name: "Haven",              url: "" },
   velours:  { name: "Velours",            url: "" },
-  lacarta:  { name: "La Carta",           url: "" },
+  lacarta:  { name: "La Carta",           url: "", price: 19, paypal: "" },
   taxi:     { name: "Mistral VTC",        url: "" }
 };
 /* Les sites, rangés par style. Chaque style a son titre qui défile. */
@@ -545,7 +554,8 @@ const TXT = {
     elevia: "CRM pour coachs", pizza: "Commande à table", flipdesk: "Investissement immobilier", haven: "Gestion de locations", velours: "Organisation de mariage",
     mqApps: ["CRM", "Rendez-vous", "Commande à table", "Suivi", "Finances", "Livret d'accueil"],
     mqCta: ["Un projet en tête", "Écrivez-moi"],
-    pjLive: "Démo en ligne", pjShop: "Voir sur Etsy", pjVid: "Voir en grand", pjRec: "Ordinateur + téléphone", pjReel: "Client + cuisine", pjDesk: "Ordinateur et téléphone, dans une vidéo", pjPhone: "Filmé sur le téléphone", pjTools: "Outils",
+    pjLive: "Démo en ligne", pjShop: "Voir sur Etsy", pjVid: "Voir en grand", pjRec: "Ordinateur + téléphone", pjReel: "Client + cuisine", pjDesk: "Ordinateur et téléphone, dans une vidéo", pjPhone: "Filmé sur le téléphone", pjTools: "Outils", srcNote: "Code source du projet, envoyé par Ovich Studio après votre paiement.", money: n => `${n} $`, paid: "Déjà payé ? Dites-moi pour quel projet sur WhatsApp",
+    paidMsg: (n, m) => `Bonjour Ovich Studio, je viens de payer le code source de « ${n} » (${m}) sur PayPal. Nom utilisé sur PayPal : `,
     live: "En ligne", video: "Vidéo", soon: "Vidéo bientôt", all: "Tous", proj: n => n > 1 ? `${n} projets` : `${n} projet`,
     open: "Ouvrir la démo", play: "Voir la vidéo",
     wa: n => `Bonjour Ovich Studio, le projet « ${n} » m'intéresse. Pouvez-vous m'en dire plus ?`,
@@ -562,7 +572,8 @@ const TXT = {
     cta1: "See the sites", cta2: "or explore the web apps →", scroll: "Scroll",
     s0k: "Cinematic sites", s0: "Every style, <span class=\"serif vg\">its own film.</span>",
     t0k: "Languages & tools", t0: "What we use <span class=\"serif\">to build.</span>",
-    n4: "Mobile apps", s0p: "Every site is filmed on a computer and a phone, at the same time.", m0k: "Mobile apps", m0: "In your customers' <span class=\"serif vg\">pockets.</span>", m0p: "Apps designed phone-first, with their customer and team screens.", pjLive: "Live demo", pjShop: "View on Etsy", pjVid: "Watch in full", pjRec: "Computer + phone", pjReel: "Customer + kitchen", pjDesk: "Computer and phone, in one recording", pjPhone: "Recorded on the phone", pjTools: "Built with",
+    n4: "Mobile apps", s0p: "Every site is filmed on a computer and a phone, at the same time.", m0k: "Mobile apps", m0: "In your customers' <span class=\"serif vg\">pockets.</span>", m0p: "Apps designed phone-first, with their customer and team screens.", pjLive: "Live demo", pjShop: "View on Etsy", pjVid: "Watch in full", pjRec: "Computer + phone", pjReel: "Customer + kitchen", pjDesk: "Computer and phone, in one recording", pjPhone: "Recorded on the phone", pjTools: "Built with", srcNote: "Project source code, sent by Ovich Studio after your payment.", money: n => `$${n}`, paid: "Already paid? Tell me which project on WhatsApp",
+    paidMsg: (n, m) => `Hello Ovich Studio, I just paid for the "${n}" source code (${m}) on PayPal. Name used on PayPal: `,
     a0k: "Web apps & CRM", a0: "Tools <span class=\"serif vg\">that work.</span>",
     a0p: "CRM, table ordering, rental management, real estate investing, weddings: simple apps made for my Etsy shop, running on phone and computer.",
     ctap: "A website or app project? Tell me about it in two lines and I'll reply with a staging idea and a price.",
@@ -1210,7 +1221,7 @@ const NAME_EN = {};
         <p data-sh="desc" data-id="${id}"></p>
         <ul class="pj-pts" data-sh="pts" data-id="${id}"></ul>
         <div class="pj-tools"><small data-x="pjTools"></small>${d.tools.map(t => `<span data-tl="${t}">${t}</span>`).join('')}</div>
-        <div class="pj-cta">${p.url ? `<a class="pj-btn" href="${p.url}" target="_blank" rel="noopener"><span data-x="${p.shop ? 'pjShop' : 'pjLive'}"></span>${I.arrow}</a>` : `<button class="pj-btn" type="button" data-v="${d.solo || (d.reels ? d.reels[0] : id)}"><span data-x="pjVid"></span>${I.play}</button>`}<a class="unlock" data-wa="${id}" href="#" target="_blank" rel="noopener">${I.lock}<span>Unlock</span></a></div>
+        <div class="pj-cta">${p.url ? `<a class="pj-btn" href="${p.url}" target="_blank" rel="noopener"><span data-x="${p.shop ? 'pjShop' : 'pjLive'}"></span>${I.arrow}</a>` : `<button class="pj-btn" type="button" data-v="${d.solo || (d.reels ? d.reels[0] : id)}"><span data-x="pjVid"></span>${I.play}</button>`}<a class="unlock${p.price ? ' priced' : ''}" data-wa="${id}" href="#" target="_blank" rel="noopener">${I.lock}<span>Unlock</span>${p.price ? `<b class="ul-p" data-price="${p.price}"></b>` : ''}</a></div>${p.price ? '<p class="ul-n"><span data-x="srcNote"></span> <a data-paid="'+id+'" href="#" target="_blank" rel="noopener" hidden></a></p>' : ''}
       </div>
       <div class="pj-media">${media}<div class="pj-rec"><button type="button" class="pj-pause" aria-label="Pause">❚❚</button><span data-x="${d.solo ? 'pjPhone' : d.reels ? 'pjReel' : d.nophone ? 'pjDesk' : 'pjRec'}"></span></div></div>
     </article>`; };
@@ -1242,6 +1253,12 @@ const NAME_EN = {};
   /* ---- langues et liens ---- */
   const FR0 = {}; $$('[data-t]').forEach(e => FR0[e.dataset.t] = e.innerHTML);
   const wa = t => CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}` : '#';
+  const payUrl = id => {
+    const p = PROJECTS[id], u = (p.paypal || '').trim(), me = (CONFIG.paypalMe || '').trim().replace(/\/+$/, '');
+    if (!p.price) return '';
+    if (/^https:\/\/((www\.)?paypal\.com|(www\.)?paypal\.me)\/\S+$/.test(u)) return u;
+    return /^https:\/\/((www\.)?paypal\.me|(www\.)?paypal\.com\/paypalme)\/[A-Za-z0-9]+$/.test(me) ? `${me}/${p.price}USD` : '';
+  };
   const nameOf = (id, l) => (l === 'en' && NAME_EN[id]) || PROJECTS[id].name;
   function words(el) {
     let k = 0;
@@ -1259,7 +1276,9 @@ const NAME_EN = {};
     $$('[data-x]').forEach(e => { const v = T[e.dataset.x]; if (v != null) e.textContent = v; });
     $$('[data-n]').forEach(e => e.textContent = T.proj(+e.dataset.n));
     $$('[data-nm]').forEach(e => e.textContent = nameOf(e.dataset.nm, l));
-    $$('[data-wa]').forEach(a => a.href = wa(T.wa(nameOf(a.dataset.wa, l))));
+    $$('[data-wa]').forEach(a => a.href = payUrl(a.dataset.wa) || wa(T.wa(nameOf(a.dataset.wa, l))));
+    $$('[data-paid]').forEach(a => { const id = a.dataset.paid; a.hidden = !payUrl(id) || !CONFIG.whatsapp; a.textContent = T.paid; a.href = wa(T.paidMsg(nameOf(id, l), T.money(PROJECTS[id].price))); });
+    $$('[data-price]').forEach(e => e.textContent = T.money(e.dataset.price));
     $$('[data-a]').forEach(b => b.setAttribute('aria-label', T[b.dataset.a]));
     $$('a.wa').forEach(a => a.href = wa(T.wa0));
     $$('#lang span').forEach(b => b.classList.toggle('on', b.dataset.l === l));
